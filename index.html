@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nusantara Creative Fest 2025</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Animations */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1540575467063-178a50935339?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Mobile specific background attachment fix (iOS support) */
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-attachment: scroll;
+            }
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Modal Animation */
+        .modal {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease-in-out;
+        }
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            transform: scale(0.9);
+            transition: all 0.3s ease-in-out;
+        }
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        /* Fade In Animation on Scroll */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, visibility;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-slate-50 antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-4 lg:px-0">
+        <div class="container mx-auto px-2 lg:px-6 flex justify-between items-center">
+            <a href="#" class="text-xl md:text-2xl font-bold text-brand-600 flex items-center gap-2 z-50 relative">
+                <i class="fa-solid fa-rocket"></i> NCF 2025
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-6 lg:space-x-8 items-center">
+                <a href="#home" class="text-slate-600 hover:text-brand-600 font-medium transition text-sm lg:text-base">Beranda</a>
+                <a href="#kategori" class="text-slate-600 hover:text-brand-600 font-medium transition text-sm lg:text-base">Kategori</a>
+                <a href="#timeline" class="text-slate-600 hover:text-brand-600 font-medium transition text-sm lg:text-base">Jadwal</a>
+                <a href="#faq" class="text-slate-600 hover:text-brand-600 font-medium transition text-sm lg:text-base">FAQ</a>
+                <a href="#daftar" class="bg-brand-600 text-white px-5 py-2 rounded-full font-semibold hover:bg-brand-700 transition shadow-lg hover:shadow-brand-500/30 text-sm lg:text-base">Daftar Sekarang</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-slate-600 text-2xl focus:outline-none z-50 relative">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-white z-40 flex flex-col items-center justify-center space-y-8 opacity-0 pointer-events-none transition-all duration-300">
+            <a href="#home" class="mobile-link text-2xl font-semibold text-slate-800">Beranda</a>
+            <a href="#kategori" class="mobile-link text-2xl font-semibold text-slate-800">Kategori</a>
+            <a href="#timeline" class="mobile-link text-2xl font-semibold text-slate-800">Jadwal</a>
+            <a href="#daftar" class="mobile-link bg-brand-600 text-white px-8 py-3 rounded-full font-bold text-xl shadow-lg">Daftar Sekarang</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative min-h-screen flex items-center justify-center hero-bg text-white px-4 pt-20 pb-10">
+        <div class="text-center max-w-5xl mx-auto fade-in-section is-visible w-full">
+            <span class="bg-brand-500/20 border border-brand-400 text-brand-100 px-3 py-1 md:px-4 rounded-full text-xs md:text-sm font-semibold tracking-wide uppercase mb-4 md:mb-6 inline-block backdrop-blur-sm">
+                Event Kreatif Terbesar
+            </span>
+            <h1 class="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-4 md:mb-6 leading-tight">
+                Tunjukkan Bakatmu di <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-purple-400">Nusantara Creative Fest</span>
+            </h1>
+            <p class="text-base sm:text-lg md:text-xl text-slate-200 mb-8 md:mb-10 max-w-2xl mx-auto px-2">
+                Kompetisi tingkat nasional untuk kreator muda. Menangkan hadiah ratusan juta rupiah & networking profesional.
+            </p>
+            
+            <!-- Countdown Timer -->
+            <div class="flex flex-wrap justify-center gap-3 md:gap-8 mb-8 md:mb-12" id="countdown">
+                <!-- Javascript will inject timer here -->
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center px-4 sm:px-0">
+                <a href="#daftar" class="bg-brand-600 hover:bg-brand-700 text-white px-8 py-3 md:py-4 rounded-full font-bold text-base md:text-lg transition transform hover:scale-105 shadow-xl shadow-brand-600/20 w-full sm:w-auto text-center">
+                    Ikuti Kompetisi
+                </a>
+                <a href="#kategori" class="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white px-8 py-3 md:py-4 rounded-full font-bold text-base md:text-lg transition w-full sm:w-auto text-center">
+                    Lihat Kategori
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 animate-bounce hidden md:block">
+            <a href="#tentang" class="text-white/70 hover:text-white">
+                <i class="fa-solid fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Stats Section (Mobile Friendly) -->
+    <section class="py-8 md:py-10 bg-white shadow-lg md:shadow-sm relative z-10 -mt-10 md:-mt-20 container mx-auto rounded-xl max-w-5xl border border-slate-100 fade-in-section mx-4 md:mx-auto w-[calc(100%-2rem)] md:w-full">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-slate-100 p-4 md:p-0">
+            <div class="py-2 md:py-0">
+                <h3 class="text-3xl md:text-4xl font-bold text-brand-600">Rp 150JT+</h3>
+                <p class="text-slate-500 mt-1 md:mt-2 text-sm md:text-base">Total Hadiah</p>
+            </div>
+            <div class="py-2 md:py-0">
+                <h3 class="text-3xl md:text-4xl font-bold text-brand-600">500+</h3>
+                <p class="text-slate-500 mt-1 md:mt-2 text-sm md:text-base">Peserta Terdaftar</p>
+            </div>
+            <div class="py-2 md:py-0">
+                <h3 class="text-3xl md:text-4xl font-bold text-brand-600">10+</h3>
+                <p class="text-slate-500 mt-1 md:mt-2 text-sm md:text-base">Kategori Lomba</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="tentang" class="py-12 md:py-20 px-4 md:px-6 fade-in-section">
+        <div class="container mx-auto max-w-6xl flex flex-col md:flex-row items-center gap-8 md:gap-12">
+            <div class="md:w-1/2 w-full">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Team working" class="rounded-2xl shadow-2xl w-full h-auto object-cover">
+            </div>
+            <div class="md:w-1/2 w-full">
+                <h2 class="text-2xl md:text-4xl font-bold text-slate-900 mb-4 md:mb-6">Wadah Bagi Inovator Masa Depan</h2>
+                <p class="text-slate-600 text-base md:text-lg leading-relaxed mb-6">
+                    Nusantara Creative Fest adalah ajang tahunan yang mempertemukan talenta-talenta terbaik di bidang teknologi, desain, dan seni digital. Kami percaya bahwa setiap ide brilian layak mendapatkan panggung.
+                </p>
+                <ul class="space-y-3 md:space-y-4 mb-6 md:mb-8">
+                    <li class="flex items-center text-slate-700 text-sm md:text-base">
+                        <i class="fa-solid fa-check-circle text-brand-500 mr-3 text-lg md:text-xl flex-shrink-0"></i> Juri Profesional Industri
+                    </li>
+                    <li class="flex items-center text-slate-700 text-sm md:text-base">
+                        <i class="fa-solid fa-check-circle text-brand-500 mr-3 text-lg md:text-xl flex-shrink-0"></i> Sertifikat Tingkat Nasional
+                    </li>
+                    <li class="flex items-center text-slate-700 text-sm md:text-base">
+                        <i class="fa-solid fa-check-circle text-brand-500 mr-3 text-lg md:text-xl flex-shrink-0"></i> Networking Session
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="kategori" class="py-12 md:py-20 bg-slate-50 px-4 md:px-6 fade-in-section">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-10 md:mb-16">
+                <h2 class="text-2xl md:text-4xl font-bold text-slate-900 mb-4">Kategori Lomba</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto text-sm md:text-base">Pilih bidang keahlianmu dan buktikan kemampuanmu melawan kreator terbaik lainnya.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 card-hover group cursor-pointer">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl md:text-2xl mb-4 md:mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold text-slate-900 mb-2 md:mb-3">Web Development</h3>
+                    <p class="text-slate-500 mb-4 md:mb-6 text-sm md:text-base">Bangun website inovatif yang responsif dan fungsional dalam waktu 24 jam.</p>
+                    <span class="text-brand-600 font-semibold text-sm">Lihat Detail <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 card-hover group cursor-pointer">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-xl md:text-2xl mb-4 md:mb-6 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-paintbrush"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold text-slate-900 mb-2 md:mb-3">UI/UX Design</h3>
+                    <p class="text-slate-500 mb-4 md:mb-6 text-sm md:text-base">Rancang antarmuka aplikasi yang user-friendly dan memecahkan masalah nyata.</p>
+                    <span class="text-brand-600 font-semibold text-sm">Lihat Detail <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 card-hover group cursor-pointer">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-pink-100 text-pink-600 rounded-xl flex items-center justify-center text-xl md:text-2xl mb-4 md:mb-6 group-hover:bg-pink-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold text-slate-900 mb-2 md:mb-3">Photography</h3>
+                    <p class="text-slate-500 mb-4 md:mb-6 text-sm md:text-base">Abadikan momen terbaik dengan tema "Technology & Nature" yang telah ditentukan.</p>
+                    <span class="text-brand-600 font-semibold text-sm">Lihat Detail <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 card-hover group cursor-pointer">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-xl md:text-2xl mb-4 md:mb-6 group-hover:bg-green-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold text-slate-900 mb-2 md:mb-3">Game Dev</h3>
+                    <p class="text-slate-500 mb-4 md:mb-6 text-sm md:text-base">Buat game indie yang menarik dengan mekanik unik dalam waktu terbatas.</p>
+                    <span class="text-brand-600 font-semibold text-sm">Lihat Detail <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 card-hover group cursor-pointer">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center text-xl md:text-2xl mb-4 md:mb-6 group-hover:bg-orange-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold text-slate-900 mb-2 md:mb-3">Videography</h3>
+                    <p class="text-slate-500 mb-4 md:mb-6 text-sm md:text-base">Ciptakan film pendek atau iklan kreatif berdurasi maksimal 3 menit.</p>
+                    <span class="text-brand-600 font-semibold text-sm">Lihat Detail <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                </div>
+
+                 <!-- Card 6 -->
+                 <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 card-hover group cursor-pointer">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-teal-100 text-teal-600 rounded-xl flex items-center justify-center text-xl md:text-2xl mb-4 md:mb-6 group-hover:bg-teal-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold text-slate-900 mb-2 md:mb-3">Content Writing</h3>
+                    <p class="text-slate-500 mb-4 md:mb-6 text-sm md:text-base">Tulis artikel atau esai inspiratif yang mampu menggerakkan pembaca.</p>
+                    <span class="text-brand-600 font-semibold text-sm">Lihat Detail <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline/Schedule Section -->
+    <section id="timeline" class="py-12 md:py-20 px-4 md:px-6 fade-in-section">
+        <div class="container mx-auto max-w-4xl">
+            <div class="text-center mb-10 md:mb-16">
+                <h2 class="text-2xl md:text-4xl font-bold text-slate-900 mb-4">Jadwal Acara</h2>
+                <p class="text-slate-600 text-sm md:text-base">Catat tanggal penting agar kamu tidak ketinggalan!</p>
+            </div>
+
+            <div class="relative border-l-4 border-brand-200 ml-2 md:ml-0 space-y-8 md:space-y-12 pl-6 md:pl-0">
+                <!-- Item 1 -->
+                <div class="relative flex flex-col md:flex-row md:items-center">
+                    <div class="absolute -left-[1.9rem] md:left-auto md:right-1/2 md:mr-8 mt-0.5 md:mt-0 w-6 h-6 md:w-8 md:h-8 rounded-full bg-brand-600 border-4 border-white shadow"></div>
+                    <div class="md:w-1/2 md:pr-16 text-left md:text-right hidden md:block">
+                        <h4 class="text-xl font-bold text-slate-900">Pembukaan Pendaftaran</h4>
+                        <p class="text-slate-500">Mulai mendaftarkan tim kamu.</p>
+                    </div>
+                    <div class="md:ml-16 md:w-1/2">
+                        <span class="inline-block px-3 py-1 bg-brand-100 text-brand-600 rounded-full text-xs md:text-sm font-semibold mb-2">1 Januari 2025</span>
+                        <div class="md:hidden">
+                            <h4 class="text-lg font-bold text-slate-900">Pembukaan Pendaftaran</h4>
+                            <p class="text-sm text-slate-500">Mulai mendaftarkan tim kamu.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="relative flex flex-col md:flex-row md:items-center">
+                    <div class="absolute -left-[1.9rem] md:left-auto md:right-1/2 md:mr-8 mt-0.5 md:mt-0 w-6 h-6 md:w-8 md:h-8 rounded-full bg-brand-300 border-4 border-white shadow"></div>
+                    <div class="md:w-1/2 md:pr-16 text-right hidden md:block">
+                        <span class="inline-block px-3 py-1 bg-brand-100 text-brand-600 rounded-full text-sm font-semibold mb-2">20 Januari 2025</span>
+                    </div>
+                    <div class="md:ml-16 md:w-1/2">
+                        <span class="inline-block md:hidden px-3 py-1 bg-brand-100 text-brand-600 rounded-full text-xs font-semibold mb-2">20 Januari 2025</span>
+                        <h4 class="text-lg md:text-xl font-bold text-slate-900">Technical Meeting</h4>
+                        <p class="text-sm md:text-base text-slate-500">Penjelasan aturan lomba secara daring via Zoom.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="relative flex flex-col md:flex-row md:items-center">
+                    <div class="absolute -left-[1.9rem] md:left-auto md:right-1/2 md:mr-8 mt-0.5 md:mt-0 w-6 h-6 md:w-8 md:h-8 rounded-full bg-brand-300 border-4 border-white shadow"></div>
+                    <div class="md:w-1/2 md:pr-16 text-right hidden md:block">
+                        <h4 class="text-xl font-bold text-slate-900">Pelaksanaan Lomba</h4>
+                        <p class="text-slate-500">Waktu pengerjaan proyek (Hackathon).</p>
+                    </div>
+                    <div class="md:ml-16 md:w-1/2">
+                        <span class="inline-block px-3 py-1 bg-brand-100 text-brand-600 rounded-full text-xs md:text-sm font-semibold mb-2">25 - 27 Januari 2025</span>
+                        <div class="md:hidden">
+                             <h4 class="text-lg font-bold text-slate-900">Pelaksanaan Lomba</h4>
+                            <p class="text-sm text-slate-500">Waktu pengerjaan proyek.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="relative flex flex-col md:flex-row md:items-center">
+                    <div class="absolute -left-[1.9rem] md:left-auto md:right-1/2 md:mr-8 mt-0.5 md:mt-0 w-6 h-6 md:w-8 md:h-8 rounded-full bg-brand-300 border-4 border-white shadow"></div>
+                     <div class="md:w-1/2 md:pr-16 text-right hidden md:block">
+                        <span class="inline-block px-3 py-1 bg-brand-100 text-brand-600 rounded-full text-sm font-semibold mb-2">30 Januari 2025</span>
+                    </div>
+                    <div class="md:ml-16 md:w-1/2">
+                        <span class="inline-block md:hidden px-3 py-1 bg-brand-100 text-brand-600 rounded-full text-xs font-semibold mb-2">30 Januari 2025</span>
+                        <h4 class="text-lg md:text-xl font-bold text-slate-900">Pengumuman Pemenang</h4>
+                        <p class="text-sm md:text-base text-slate-500">Gala dinner dan penyerahan hadiah.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="daftar" class="py-12 md:py-20 bg-brand-900 relative px-4 md:px-6 fade-in-section overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10" style="background-image: url('https://www.transparenttextures.com/patterns/cubes.png');"></div>
+        
+        <div class="container mx-auto max-w-4xl relative z-10 flex flex-col md:flex-row gap-8 md:gap-12 items-center">
+            <div class="md:w-1/2 text-white text-center md:text-left">
+                <h2 class="text-2xl md:text-5xl font-bold mb-4 md:mb-6">Siap Menjadi Juara?</h2>
+                <p class="text-brand-100 text-base md:text-lg mb-6 md:mb-8">Jangan lewatkan kesempatan emas ini. Slot peserta terbatas untuk menjaga kualitas kompetisi.</p>
+                <div class="flex items-center justify-center md:justify-start gap-4 text-brand-200">
+                    <i class="fa-solid fa-users text-2xl"></i>
+                    <div class="text-left">
+                        <p class="font-bold text-white">500+</p>
+                        <p class="text-sm">Peserta bergabung</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:w-1/2 w-full">
+                <form id="registrationForm" class="bg-white p-6 md:p-8 rounded-2xl shadow-2xl">
+                    <h3 class="text-xl md:text-2xl font-bold text-slate-800 mb-6">Formulir Pendaftaran</h3>
+                    
+                    <div class="mb-4">
+                        <label for="name" class="block text-sm font-medium text-slate-700 mb-2">Nama Lengkap / Tim</label>
+                        <input type="text" id="name" required class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm md:text-base" placeholder="Masukkan nama kamu">
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="email" class="block text-sm font-medium text-slate-700 mb-2">Alamat Email</label>
+                        <input type="email" id="email" required class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm md:text-base" placeholder="contoh@email.com">
+                    </div>
+
+                    <div class="mb-6">
+                        <label for="category" class="block text-sm font-medium text-slate-700 mb-2">Pilih Kategori</label>
+                        <select id="category" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition bg-white text-sm md:text-base">
+                            <option value="web">Web Development</option>
+                            <option value="uiux">UI/UX Design</option>
+                            <option value="game">Game Dev</option>
+                            <option value="photo">Photography</option>
+                            <option value="video">Videography</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full bg-brand-600 text-white font-bold py-3 rounded-lg hover:bg-brand-700 transition flex items-center justify-center gap-2 text-sm md:text-base">
+                        <span>Kirim Pendaftaran</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white pt-12 md:pt-16 pb-8 px-4 md:px-6">
+        <div class="container mx-auto max-w-6xl">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12 mb-8 md:mb-12">
+                <div class="col-span-1 md:col-span-2 text-center md:text-left">
+                    <a href="#" class="text-2xl font-bold text-white flex items-center justify-center md:justify-start gap-2 mb-4">
+                        <i class="fa-solid fa-rocket text-brand-500"></i> NCF 2025
+                    </a>
+                    <p class="text-slate-400 text-sm leading-relaxed mx-auto md:mx-0 max-w-sm">Platform kompetisi kreatif untuk mendorong inovasi anak bangsa. Bergabunglah dengan komunitas kami.</p>
+                </div>
+                <div class="text-center md:text-left">
+                    <h4 class="text-lg font-bold mb-4">Tautan</h4>
+                    <ul class="space-y-2 text-slate-400 text-sm">
+                        <li><a href="#home" class="hover:text-brand-400 transition">Beranda</a></li>
+                        <li><a href="#kategori" class="hover:text-brand-400 transition">Kategori</a></li>
+                        <li><a href="#faq" class="hover:text-brand-400 transition">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="text-center md:text-left">
+                    <h4 class="text-lg font-bold mb-4">Hubungi Kami</h4>
+                    <ul class="space-y-2 text-slate-400 text-sm">
+                        <li><i class="fa-solid fa-envelope mr-2"></i> info@ncf2025.id</li>
+                        <li><i class="fa-brands fa-whatsapp mr-2"></i> +62 812 3456 7890</li>
+                        <li><i class="fa-brands fa-instagram mr-2"></i> @ncf.official</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-center text-slate-500 text-xs md:text-sm">
+                &copy; 2025 Nusantara Creative Fest. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal fixed inset-0 z-[60] flex items-center justify-center px-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="modalOverlay"></div>
+        <div class="modal-content bg-white rounded-2xl shadow-2xl p-6 md:p-8 max-w-sm md:max-w-md w-full relative z-10 text-center">
+            <div class="w-14 h-14 md:w-16 md:h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center text-2xl md:text-3xl mx-auto mb-4 md:mb-6">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="text-xl md:text-2xl font-bold text-slate-900 mb-2">Pendaftaran Berhasil!</h3>
+            <p class="text-slate-600 text-sm md:text-base mb-6">Terima kasih telah mendaftar. Silakan cek email Anda untuk instruksi pembayaran.</p>
+            <button id="closeModalBtn" class="bg-brand-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-brand-700 transition w-full">Tutup</button>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // 1. Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-nav', 'shadow-sm');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('glass-nav', 'shadow-sm', 'py-2');
+                navbar.classList.add('py-4');
+            }
+        });
+
+        // 2. Mobile Menu Toggle - Improved
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        btn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                menu.classList.remove('opacity-0', 'pointer-events-none');
+                btn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+            } else {
+                menu.classList.add('opacity-0', 'pointer-events-none');
+                btn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+            }
+        });
+
+        // Close menu when link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                menu.classList.add('opacity-0', 'pointer-events-none');
+                btn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+            });
+        });
+
+        // 3. Countdown Timer
+        const targetDate = new Date();
+        targetDate.setDate(targetDate.getDate() + 14); 
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            const timeUnits = [
+                { value: days, label: 'Hari' },
+                { value: hours, label: 'Jam' },
+                { value: minutes, label: 'Menit' },
+                { value: seconds, label: 'Detik' }
+            ];
+
+            const container = document.getElementById('countdown');
+            container.innerHTML = timeUnits.map(unit => `
+                <div class="flex flex-col items-center">
+                    <div class="w-14 h-14 md:w-20 md:h-20 bg-white/10 backdrop-blur-md border border-white/20 rounded-lg flex items-center justify-center text-xl md:text-3xl font-bold shadow-lg">
+                        ${unit.value < 10 ? '0' + unit.value : unit.value}
+                    </div>
+                    <span class="text-[10px] md:text-sm text-slate-300 mt-2 uppercase tracking-wider">${unit.label}</span>
+                </div>
+            `).join('');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 4. Registration Form & Modal Handling
+        const form = document.getElementById('registrationForm');
+        const modal = document.getElementById('successModal');
+        const closeBtn = document.getElementById('closeModalBtn');
+        const overlay = document.getElementById('modalOverlay');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                modal.classList.add('active');
+                form.reset();
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 1500);
+        });
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        closeBtn.addEventListener('click', closeModal);
+        overlay.addEventListener('click', closeModal);
+
+        // 5. Scroll Animation
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+
+    </script>
+</body>
+</html>
